@@ -1,4 +1,4 @@
-import { ChevronRight, Trash2 } from "lucide-react";
+import { Check, ChevronRight, Trash2 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import Button from "./Button";
 
@@ -15,33 +15,29 @@ function Tasks(props) {
 
   return (
     <ul className="space-y-4 p-6 bg-slate-200 rounded-md shadow">
-      {" "}
       {props.task.length === 0 ? (
         <p className="text-slate-600 text-center">Nenhuma tarefa disponível.</p>
       ) : (
         props.task.map((task) => (
           <li key={task.id} className="flex gap-2">
-            {" "}
             <button
-              className={`bg-slate-400 text-white text-left p-2 rounded-md w-full ${
+              className={`bg-slate-400 text-white text-left p-2 rounded-md w-full flex items-center gap-2 ${
                 task.completed && "line-through"
               }`}
               onClick={() => props.onTaskClick(task.id)}
             >
-              {" "}
-              {task.title}{" "}
-            </button>{" "}
+              {task.completed && <Check />}
+              {task.title}
+            </button>
             <Button onClick={() => onSeeDetails(task)}>
-              {" "}
-              <ChevronRight />{" "}
-            </Button>{" "}
+              <ChevronRight />
+            </Button>
             <Button onClick={() => props.deleteTask(task.id)}>
-              {" "}
-              <Trash2 />{" "}
-            </Button>{" "}
+              <Trash2 />
+            </Button>
           </li>
         ))
-      )}{" "}
+      )}
     </ul>
   );
 }
